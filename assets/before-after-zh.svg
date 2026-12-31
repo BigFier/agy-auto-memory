@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 284" width="1200" height="284" fill="none">
+  <defs>
+    <linearGradient id="afterBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#0B1324"/>
+    </linearGradient>
+    <linearGradient id="afterEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#1E293B" stop-opacity="0.6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left: Before -->
+  <g transform="translate(0, 0)">
+    <rect width="584" height="284" rx="16" fill="#0F1117" stroke="#1F2430" stroke-width="1.2"/>
+    <circle cx="28" cy="30" r="4" fill="#64748B"/>
+    <text x="42" y="34" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600">没装之前</text>
+    <text x="556" y="34" text-anchor="end" fill="#475569" font-family="ui-sans-serif, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">新开窗口</text>
+    <line x1="24" y1="52" x2="560" y2="52" stroke="#1F2430" stroke-width="1"/>
+
+    <!-- Chat bubble: user repeating -->
+    <g transform="translate(24, 72)">
+      <rect x="0" y="0" width="440" height="58" rx="10" fill="#171B24" stroke="#252B38"/>
+      <text x="16" y="23" fill="#CBD5E1" font-family="ui-sans-serif, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13">“这个项目端口是 8080，别动 config.json，上次报错</text>
+      <text x="16" y="43" fill="#CBD5E1" font-family="ui-sans-serif, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13">是因为……算了我把背景再重新贴一遍。”</text>
+    </g>
+
+    <!-- Chat bubble: AI blank -->
+    <g transform="translate(120, 146)">
+      <rect x="0" y="0" width="440" height="44" rx="10" fill="#12161F" stroke="#1F2430"/>
+      <text x="16" y="27" fill="#64748B" font-family="ui-sans-serif, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13">“好的，请把项目结构和之前的决定再说明一下。”</text>
+    </g>
+
+    <!-- Bottom summary note -->
+    <text x="24" y="252" fill="#64748B" font-family="ui-sans-serif, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5">每次开新对话都要重复交代背景，踩过的坑容易再踩一遍。</text>
+  </g>
+
+  <!-- Right: After -->
+  <g transform="translate(616, 0)">
+    <rect width="584" height="284" rx="16" fill="url(#afterBg)" stroke="url(#afterEdge)" stroke-width="1.4"/>
+    <circle cx="28" cy="30" r="4" fill="#3B82F6"/>
+    <text x="42" y="34" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600">装了之后</text>
+    <text x="556" y="34" text-anchor="end" fill="#60A5FA" font-family="ui-sans-serif, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">新开窗口</text>
+    <line x1="24" y1="52" x2="560" y2="52" stroke="#1E293B" stroke-width="1"/>
+
+    <!-- Auto recalled strip -->
+    <g transform="translate(24, 72)">
+      <rect x="0" y="0" width="536" height="42" rx="8" fill="#111C31" stroke="#1D4ED8" stroke-opacity="0.5"/>
+      <circle cx="18" cy="21" r="3.5" fill="#10B981"/>
+      <text x="32" y="25.5" fill="#93C5FD" font-family="ui-sans-serif, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5">已自动带入：项目规则 3 条 · 上次交接进度 · 相关历史决定</text>
+    </g>
+
+    <!-- Chat bubble: user short -->
+    <g transform="translate(24, 130)">
+      <rect x="0" y="0" width="248" height="40" rx="10" fill="#1E293B" stroke="#334155"/>
+      <text x="16" y="25" fill="#F1F5F9" font-family="ui-sans-serif, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13">“接着昨天的鉴权部分继续。”</text>
+    </g>
+
+    <!-- Chat bubble: AI knows -->
+    <g transform="translate(104, 182)">
+      <rect x="0" y="0" width="456" height="42" rx="10" fill="#0F1B33" stroke="#2563EB" stroke-opacity="0.45"/>
+      <text x="16" y="26" fill="#E2E8F0" font-family="ui-sans-serif, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13">“端口沿用 8080，不改 config.json，我直接从 auth.mjs 继续。”</text>
+    </g>
+
+    <text x="24" y="256" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5">说重点就行。背景、偏好和上次进度由插件自己去翻。</text>
+  </g>
+</svg>

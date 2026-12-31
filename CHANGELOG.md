@@ -10,7 +10,7 @@ Initial public open-source release.
 - Cross-platform one-click installer (`scripts/install.mjs`, `install.sh`, `install.ps1`) with `--dry-run`, `--with-semantic`, `--memory-root`, and `--uninstall`.
 - Agent installation playbook (`docs/INSTALL_FOR_AGENTS.md`).
 - Automated leak-prevention scanner (`scripts/check-leaks.mjs`) and GitHub Actions CI workflow (Node 20/22).
-- Bilingual documentation (`README.md`, `README.zh-CN.md`) and vector architecture diagrams.
+- Bilingual documentation (`README.md` Chinese homepage, `README.en.md` English) and vector architecture diagrams.
 - Built-in **Auto Memory** sidecar workbench with overview stats, note editor, `PLAN.md` whiteboard, handoff viewer, logs, skills, archive search, and settings.
 - Hybrid retrieval combining bilingual BM25 with optional offline `multilingual-e5-small` q8 embeddings (`0.7 / 0.3` min-max fusion).
 - Progressive Tier-0 / Tier-1 / Tier-2 injection budgets and echo suppression gate (`lib/semantic-decide.mjs`).
