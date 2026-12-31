@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero-en.png" alt="AGY Auto Memory — New chat. Same memory." width="100%" />
+  <img src="assets/hero-en.png" alt="AGY Auto Memory — Auto-memory. Never repeat yourself." width="100%" />
 </p>
 
 <p align="center">
@@ -15,9 +15,15 @@
 
 ---
 
-Every new Antigravity chat starts blank. Rules you set last week, ports you fixed, and mistakes you already ruled out all have to be explained again.
+The most tiring part of working across chats is **re-explaining everything from scratch** every time you open a new window—your writing tone, citation style, travel budget, project ports, or where you left off last night.
 
-**AGY Auto Memory** gives Antigravity a local notebook stored right on your computer. New chats automatically load your project rules and progress; completed turns are logged locally with API keys redacted.
+**AGY Auto Memory works automatically.** You don't have to maintain manual notes or paste old summaries back in:
+
+- **Saves automatically**: After each turn, a background worker logs key decisions, preferences, and progress as plain local files.
+- **Recalls automatically**: When you open a new window or ask a question, relevant excerpts come back before the model replies.
+- **Stays organized and safe**: Every folder/project is isolated, global habits live in their own file, and API keys/tokens are redacted before writing to disk.
+
+Whether you're writing reports, doing humanities/social-science research, planning daily life, or building software, you stop repeating yourself.
 
 <p align="center">
   <img src="assets/compare-en.png" alt="Before and after AGY Auto Memory" width="100%" />
@@ -57,22 +63,24 @@ iwr -useb https://raw.githubusercontent.com/BigFier/agy-auto-memory/main/install
 
 ## Real side panel screenshot
 
-Browse, edit, and search your notes, progress board, handoffs, and daily logs directly inside Antigravity (shown with sample demo data; UI is currently in Chinese):
+Browse, edit, and search your automatically captured notes, progress board, handoffs, and daily logs inside Antigravity (shown with sample demo data; UI is currently in Chinese):
 
 <p align="center">
   <img src="assets/workbench-demo.png" alt="AGY Auto Memory side panel screenshot" width="100%" />
 </p>
 
-## Everyday usage
+## Everyday examples
 
-Most of the time it runs quietly in the background. When you want to steer it directly, just say it plainly:
+Most of the time it just works in the background. When you want to be explicit, say it plainly:
 
-| You say | What happens |
-| :--- | :--- |
-| “Remember this project always uses port 8080.” | Saved to this project only—never mixes into other projects. |
-| “Remember to always reply like this everywhere.” | Saved as a global rule across all workspaces. |
-| “I'm opening a new chat—write a handoff.” | Writes a 4-part summary (status, goal, what failed, next steps). |
-| “Forget that old note.” | Moves it into archive. |
+| Area | What you might say | What happens |
+| :--- | :--- | :--- |
+| **Daily habit** | “Remember: lead with the answer, skip small talk.” | Saved globally and applied across every workspace. |
+| **Research & writing** | “Use APA citations, plain prose, and keep terms consistent.” | Saved inside this folder only—carried into drafts and revisions. |
+| **Life & planning** | “5 days in Kyoto next month, \$1,500 budget, relaxed pace.” | Saved automatically so later chats already know your constraints. |
+| **Reading notes** | “Summarize every book as: core claim, usable quotes, open questions.” | Promoted to a reusable checklist once used twice. |
+| **Coding & projects** | “This app runs on port 8080; never hand-edit `dist/`.” | Isolated to this repo only—never leaks into other projects. |
+| **Switching chats** | “I'm opening a new window—write a handoff.” | Generates a 4-part summary (status, goal, what failed, next steps). |
 
 ## Privacy & uninstall
 
@@ -84,6 +92,13 @@ Most of the time it runs quietly in the background. When you want to steer it di
 ---
 
 ## FAQ
+
+<details>
+<summary><strong>Will notes from different projects or topics get mixed up?</strong></summary>
+
+No. Each folder gets its own isolated directory. Only notes marked global apply everywhere. Cross-workspace search can be toggled off in settings.
+
+</details>
 
 <details>
 <summary><strong>Can I move the memory folder to another drive?</strong></summary>
