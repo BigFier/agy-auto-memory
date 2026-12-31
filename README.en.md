@@ -1,12 +1,5 @@
 <p align="center">
-  <img src="assets/hero.jpg" alt="AGY Auto Memory" width="100%" />
-</p>
-
-<h1 align="center">AGY Auto Memory</h1>
-
-<p align="center">
-  <strong>A local notebook for Antigravity.</strong><br />
-  Keep project context across chats. Daily logs saved locally, secrets redacted automatically.
+  <img src="assets/hero-en.png" alt="AGY Auto Memory — New chat. Same memory." width="100%" />
 </p>
 
 <p align="center">
@@ -14,22 +7,21 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.1.0-111827?style=flat-square" />
-  <img alt="Node" src="https://img.shields.io/badge/node-%E2%89%A520-334155?style=flat-square" />
-  <img alt="License" src="https://img.shields.io/badge/license-BSD--3--Clause-475569?style=flat-square" />
-  <img alt="Local" src="https://img.shields.io/badge/storage-local_Markdown-64748B?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/version-1.1.0-2563EB?style=flat-square" />
+  <img alt="Node" src="https://img.shields.io/badge/node-%E2%89%A520-0F172A?style=flat-square" />
+  <img alt="License" src="https://img.shields.io/badge/license-BSD--3--Clause-059669?style=flat-square" />
+  <img alt="Local" src="https://img.shields.io/badge/storage-local_only-475569?style=flat-square" />
 </p>
 
 ---
 
 Every new Antigravity chat starts blank. Rules you set last week, ports you fixed, and mistakes you already ruled out all have to be explained again.
 
-**AGY Auto Memory** stores those notes as plain files on your own computer. When you open a new window or ask a question, it pulls back the relevant snippets—so you don't repeat yourself.
+**AGY Auto Memory** gives Antigravity a local notebook stored right on your computer. New chats automatically load your project rules and progress; completed turns are logged locally with API keys redacted.
 
-| Before (new chat) | After (new chat) |
-| :--- | :--- |
-| You re-explain: “This app uses port 8080, don't touch config.json, last error was…” | Project rules, latest handoff, and relevant decisions load automatically. Just say “pick up from yesterday.” |
-| Same troubleshooting mistakes come back twice. | Checklists seen twice auto-promote into startup context. |
+<p align="center">
+  <img src="assets/compare-en.png" alt="Before and after AGY Auto Memory" width="100%" />
+</p>
 
 ## Install (pick one)
 
@@ -61,7 +53,7 @@ iwr -useb https://raw.githubusercontent.com/BigFier/agy-auto-memory/main/install
 
 **Restart Antigravity once after installing.** You'll see the **Auto Memory** panel in the side pane.
 
-> Want to check what it copies first? Clone the repo and run `node scripts/install.mjs --dry-run`.
+> Want to preview first? Clone the repo and run `node scripts/install.mjs --dry-run`.
 
 ## Real side panel screenshot
 
@@ -71,22 +63,16 @@ Browse, edit, and search your notes, progress board, handoffs, and daily logs di
   <img src="assets/workbench-demo.png" alt="AGY Auto Memory side panel screenshot" width="100%" />
 </p>
 
-## Three clean layers
+## Everyday usage
 
-<p align="center">
-  <img src="assets/memory-layers.jpg" alt="Global rules, project notes, and daily log archives" width="100%" />
-</p>
+Most of the time it runs quietly in the background. When you want to steer it directly, just say it plainly:
 
-| Left · Global rules (`MEMORY.md`) | Center · Project notes (`workspaces/`) | Right · Daily logs (`YYYY-MM-DD.md`) |
-| :--- | :--- | :--- |
-| Preferences and rules shared across every project. | Isolated per project folder—never mixed together. | Automatic daily summaries and searchable turn archives. |
-
-Most of the time it works quietly in the background. You can also steer it in plain language:
-
-- **“Remember this project always uses port 8080.”** → Saved to this project only.
-- **“Remember to always reply like this everywhere.”** → Saved globally.
-- **“I'm opening a new chat—write a handoff.”** → Writes a 4-part summary (status, goal, what failed, next steps).
-- **“Forget that old note.”** → Moves it into archive.
+| You say | What happens |
+| :--- | :--- |
+| “Remember this project always uses port 8080.” | Saved to this project only—never mixes into other projects. |
+| “Remember to always reply like this everywhere.” | Saved as a global rule across all workspaces. |
+| “I'm opening a new chat—write a handoff.” | Writes a 4-part summary (status, goal, what failed, next steps). |
+| “Forget that old note.” | Moves it into archive. |
 
 ## Privacy & uninstall
 

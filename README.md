@@ -1,12 +1,5 @@
 <p align="center">
-  <img src="assets/hero.jpg" alt="AGY Auto Memory" width="100%" />
-</p>
-
-<h1 align="center">AGY Auto Memory</h1>
-
-<p align="center">
-  <strong>给 Antigravity 配一个存在你电脑里的笔记本。</strong><br />
-  换窗口不失忆，聊完自动记笔记，密码密钥自动打码。
+  <img src="assets/hero-zh.png" alt="AGY Auto Memory — 换窗口，不失忆" width="100%" />
 </p>
 
 <p align="center">
@@ -14,24 +7,23 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.1.0-111827?style=flat-square" />
-  <img alt="Node" src="https://img.shields.io/badge/node-%E2%89%A520-334155?style=flat-square" />
-  <img alt="License" src="https://img.shields.io/badge/license-BSD--3--Clause-475569?style=flat-square" />
-  <img alt="Local" src="https://img.shields.io/badge/存储-仅本机_Markdown-64748B?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/version-1.1.0-2563EB?style=flat-square" />
+  <img alt="Node" src="https://img.shields.io/badge/node-%E2%89%A520-0F172A?style=flat-square" />
+  <img alt="License" src="https://img.shields.io/badge/license-BSD--3--Clause-059669?style=flat-square" />
+  <img alt="Local" src="https://img.shields.io/badge/数据位置-仅存本机-475569?style=flat-square" />
 </p>
 
 ---
 
-平时用 Antigravity，每开一个新窗口，它就把上周定好的端口、目录规矩和踩过的坑全忘了。
+平时用 Antigravity，每开一个新窗口，它就把你上周定好的端口、目录规矩和踩过的坑全忘了。
 
-装上 **AGY Auto Memory** 之后，所有内容都以普通文档的形式留在你自己的硬盘里。下次开新窗口或直接提问时，它会自动翻出相关片段带给模型，不用你再一遍遍粘贴背景。
+**AGY Auto Memory** 给它配了一个存在你电脑里的本地笔记本。新开窗口自动带回项目背景和进度，聊完一轮后台自动记成笔记，敏感密钥自动打码。
 
-| 没装之前（新开窗口） | 装了之后（新开窗口） |
-| :--- | :--- |
-| 你得重新讲一遍：「这个项目用 8080 端口，别动 config.json，上次报错是因为……」 | 插件自动带上项目规则、交接进度和相关历史记录，你直接说「接着昨天继续」就行。 |
-| 踩过的坑过两天又再踩一遍。 | 同一排查步骤出现两次，自动收成检查清单提醒。 |
+<p align="center">
+  <img src="assets/compare-zh.png" alt="安装前后对比" width="100%" />
+</p>
 
-## 安装（二选一）
+## 怎么安装（选一种就行）
 
 ### 方式一：让 AI 自己装（最省事）
 
@@ -71,22 +63,16 @@ curl -fsSL https://raw.githubusercontent.com/BigFier/agy-auto-memory/main/instal
   <img src="assets/workbench-demo.png" alt="AGY Auto Memory 真实侧边栏面板截图" width="100%" />
 </p>
 
-## 三层存放，不乱也不串
+## 日常怎么用
 
-<p align="center">
-  <img src="assets/memory-layers.jpg" alt="全局规则、项目笔记、每日归档三层存放" width="100%" />
-</p>
+大部分时候不用管它，它会自己记录和翻找。想主动交代时，直接说人话就行：
 
-| 左 · 全局规则 (`MEMORY.md`) | 中 · 项目笔记 (`workspaces/`) | 右 · 日志与归档 (`YYYY-MM-DD.md`) |
-| :--- | :--- | :--- |
-| 你在所有项目里都通用的习惯和要求。 | 每个项目文件夹独立分开，彼此不串。 | 每天聊完自动记成流水和历史归档，随时能搜。 |
-
-日常基本不用管它。想主动交代时，直接说人话就行：
-
-- **“记住，这个项目固定用 8080 端口。”** → 只存当前项目。
-- **“记住，以后所有项目都这样回复。”** → 存全局规则。
-- **“我要开新窗口了，帮我写个交接。”** → 自动生成状态、目标、避坑、下一步四段交接。
-- **“刚才那条过时了，忘掉吧。”** → 从笔记移入归档，不再干扰回答。
+| 你说的话 | 它会怎么处理 |
+| :--- | :--- |
+| “记住，这个项目固定用 8080 端口。” | 只存当前项目，别的项目不会串进来 |
+| “记住，以后所有项目都这样回复。” | 存成全局规则，每个项目都会带上 |
+| “我要开新窗口了，帮我写个交接。” | 自动生成状态、目标、避坑、下一步四段交接 |
+| “刚才那条过时了，忘掉吧。” | 从当前笔记移入归档，不再干扰回答 |
 
 ## 隐私与卸载
 
@@ -100,6 +86,13 @@ curl -fsSL https://raw.githubusercontent.com/BigFier/agy-auto-memory/main/instal
 ## 常见问题
 
 <details>
+<summary><strong>不同项目之间会不会串记忆？</strong></summary>
+
+不会。每个项目文件夹都有独立的笔记目录，只有标成“全局”的规则才会跨项目生效。想翻其他项目的历史经验时，也支持跨项目搜索（可在面板设置里关掉）。
+
+</details>
+
+<details>
 <summary><strong>能不能把记忆文件夹换到别的盘？</strong></summary>
 
 可以。设置环境变量 `AGY_MEMORY_ROOT` 指向新路径（例如 `D:\my-memory`），重启 Antigravity 即可。
@@ -109,13 +102,13 @@ curl -fsSL https://raw.githubusercontent.com/BigFier/agy-auto-memory/main/instal
 <details>
 <summary><strong>需要自己下载大模型或填 API Key 吗？</strong></summary>
 
-不需要。开箱自带中英文关键词检索（BM25），不下载任何模型、不调任何外部接口就能用。想接本地向量模型或本地 LLM 网关，展开下面的进阶说明即可。
+不需要。开箱自带中英文关键词检索（BM25），不下载任何模型、不调任何外部接口就能用。
 
 </details>
 
 ---
 
-## 进阶说明（工作原理、工具与配置）
+## 进阶说明（原理、工具与配置）
 
 ```mermaid
 flowchart LR
