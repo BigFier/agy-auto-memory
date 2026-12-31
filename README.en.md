@@ -1,5 +1,12 @@
 <p align="center">
-  <img src="assets/hero-en.svg" alt="AGY Auto Memory — So Antigravity remembers your projects and habits" width="100%" />
+  <img src="assets/hero.jpg" alt="AGY Auto Memory" width="100%" />
+</p>
+
+<h1 align="center">AGY Auto Memory</h1>
+
+<p align="center">
+  <strong>A local notebook for Antigravity.</strong><br />
+  Keep project context across chats. Daily logs saved locally, secrets redacted automatically.
 </p>
 
 <p align="center">
@@ -7,25 +14,26 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.1.0-2563EB?style=flat-square" />
-  <img alt="Node" src="https://img.shields.io/badge/node-%E2%89%A520-111827?style=flat-square" />
-  <img alt="License" src="https://img.shields.io/badge/license-BSD--3--Clause-10B981?style=flat-square" />
-  <img alt="Privacy" src="https://img.shields.io/badge/storage-local_only-334155?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/version-1.1.0-111827?style=flat-square" />
+  <img alt="Node" src="https://img.shields.io/badge/node-%E2%89%A520-334155?style=flat-square" />
+  <img alt="License" src="https://img.shields.io/badge/license-BSD--3--Clause-475569?style=flat-square" />
+  <img alt="Local" src="https://img.shields.io/badge/storage-local_Markdown-64748B?style=flat-square" />
 </p>
 
 ---
 
-Every new chat starts from scratch. Rules you set last week, ports you fixed, and mistakes you already ruled out all have to be explained again.
+Every new Antigravity chat starts blank. Rules you set last week, ports you fixed, and mistakes you already ruled out all have to be explained again.
 
-**AGY Auto Memory** keeps those notes as plain files on your own computer. When you open a chat or ask a question, it pulls back what matters—so you don't repeat yourself.
+**AGY Auto Memory** stores those notes as plain files on your own computer. When you open a new window or ask a question, it pulls back the relevant snippets—so you don't repeat yourself.
 
-<p align="center">
-  <img src="assets/before-after-en.svg" alt="Before and after installing AGY Auto Memory" width="100%" />
-</p>
+| Before (new chat) | After (new chat) |
+| :--- | :--- |
+| You re-explain: “This app uses port 8080, don't touch config.json, last error was…” | Project rules, latest handoff, and relevant decisions load automatically. Just say “pick up from yesterday.” |
+| Same troubleshooting mistakes come back twice. | Checklists seen twice auto-promote into startup context. |
 
-## How to install (pick one)
+## Install (pick one)
 
-### Option 1: Let your AI assistant install it (easiest)
+### Option 1: Let your AI install it (easiest)
 
 Paste this into Antigravity (or Claude Code, Codex, Cursor):
 
@@ -51,102 +59,91 @@ curl -fsSL https://raw.githubusercontent.com/BigFier/agy-auto-memory/main/instal
 iwr -useb https://raw.githubusercontent.com/BigFier/agy-auto-memory/main/install.ps1 | iex
 ```
 
-**Restart Antigravity once after installing.** A new **Auto Memory** panel will appear in the side pane.
+**Restart Antigravity once after installing.** You'll see the **Auto Memory** panel in the side pane.
 
-> Want to preview first? Clone the repo and run `node scripts/install.mjs --dry-run` before installing for real.
+> Want to check what it copies first? Clone the repo and run `node scripts/install.mjs --dry-run`.
 
-## What it looks like
+## Real side panel screenshot
 
-Open the **Auto Memory** side panel anytime to browse, edit, or search your notes, progress board, handoffs, and daily logs:
+Browse, edit, and search your notes, progress board, handoffs, and daily logs directly inside Antigravity (shown with sample demo data; UI is currently in Chinese):
 
 <p align="center">
-  <img src="assets/panel-preview-en.svg" alt="AGY Auto Memory Sidecar Workbench Preview" width="100%" />
+  <img src="assets/workbench-demo.png" alt="AGY Auto Memory side panel screenshot" width="100%" />
 </p>
 
-## Everyday usage
+## Three clean layers
 
-Most of the time it runs quietly on its own. When you want to steer it directly, just say it plainly:
+<p align="center">
+  <img src="assets/memory-layers.jpg" alt="Global rules, project notes, and daily log archives" width="100%" />
+</p>
 
-| You say | What happens |
-| --- | --- |
-| "Remember this project always uses port 8080." | Saved to this project's folder only—never leaks into other projects. |
-| "Remember to always reply like this everywhere." | Saved as a global rule across all workspaces. |
-| "I'm opening a new chat—write a handoff." | Generates a 4-part summary (status, goal, what failed, next steps). |
-| "Forget that old note." | Moves it out of active memory into archive. |
+| Left · Global rules (`MEMORY.md`) | Center · Project notes (`workspaces/`) | Right · Daily logs (`YYYY-MM-DD.md`) |
+| :--- | :--- | :--- |
+| Preferences and rules shared across every project. | Isolated per project folder—never mixed together. | Automatic daily summaries and searchable turn archives. |
 
-## Is my data safe?
+Most of the time it works quietly in the background. You can also steer it in plain language:
 
-- **Local only**: Everything lives in `~/.agy-auto-memory` as plain Markdown and JSON files you can open, back up, or delete anytime.
-- **No account, no cloud**: Zero sign-in, zero remote servers, zero telemetry.
-- **Automatic redaction**: Common API keys, tokens, bearer headers, and JWTs are replaced with `[REDACTED_SECRET]` before saving.
-- **Safe uninstall**: `node scripts/install.mjs --uninstall` removes only the plugin—**your saved memories stay intact**.
+- **“Remember this project always uses port 8080.”** → Saved to this project only.
+- **“Remember to always reply like this everywhere.”** → Saved globally.
+- **“I'm opening a new chat—write a handoff.”** → Writes a 4-part summary (status, goal, what failed, next steps).
+- **“Forget that old note.”** → Moves it into archive.
+
+## Privacy & uninstall
+
+- **Local only**: Stored under `~/.agy-auto-memory` as plain Markdown and JSON you can open, back up, or delete anytime.
+- **No cloud, no sign-in**: Zero accounts, zero remote servers, zero telemetry.
+- **Secret redaction**: Common API keys, tokens, bearer headers, and JWTs are replaced with `[REDACTED_SECRET]` before saving.
+- **Safe uninstall**: `node scripts/install.mjs --uninstall` removes only the plugin—**your memory folder is preserved**.
 
 ---
 
 ## FAQ
 
 <details>
-<summary><strong>Will memories from different projects get mixed up?</strong></summary>
-
-No. Each workspace gets its own isolated folder. Only notes marked global apply everywhere. Cross-workspace search can be turned off in settings.
-
-</details>
-
-<details>
-<summary><strong>Can I store the folder on a different drive?</strong></summary>
+<summary><strong>Can I move the memory folder to another drive?</strong></summary>
 
 Yes. Set `AGY_MEMORY_ROOT` (for example, `D:\my-memory`) and restart Antigravity.
 
 </details>
 
 <details>
-<summary><strong>Do I need to download any AI models?</strong></summary>
+<summary><strong>Do I need to download any models or configure API keys?</strong></summary>
 
-No. Built-in bilingual BM25 keyword search works immediately with zero downloads and zero external endpoints. Optional local embeddings and gateway summarization are covered below.
+No. Built-in bilingual BM25 keyword search works immediately with zero downloads and zero external endpoints.
 
 </details>
 
 ---
 
-## Under the hood (architecture, tools & config)
+## Under the hood
 
-### How a turn flows
+```mermaid
+flowchart LR
+    A["New chat<br/>SessionStart"] --> B["Before reply<br/>PreInvocation"]
+    B --> C["After turn<br/>Stop"]
+    C --> D[("Local store<br/>~/.agy-auto-memory")]
+    D --> A
+    D --> B
+```
 
-<p align="center">
-  <img src="assets/architecture-en.svg" alt="AGY Auto Memory Architecture" width="100%" />
-</p>
-
-| Hook | Runs when | What it does |
-| --- | --- | --- |
-| `SessionStart` | Opening a chat | Injects a compact Tier-0 catalog (global rules, workspace memory index, `PLAN.md`, latest handoff ledger, promoted skills). |
-| `PreInvocation` | Before each reply | Searches local memories (BM25 + optional local `e5-small` q8), runs echo suppression, and injects Tier-1 summaries plus targeted Tier-2 excerpts. |
-| `Stop` | End of a turn | Runs a detached worker to archive the turn, write daily logs, redact secrets, prune stale records, and optionally consolidate via a local OpenAI-compatible gateway. |
-
-### Progressive disclosure budgets
-
-<p align="center">
-  <img src="assets/tiers-en.svg" alt="Tier-0, Tier-1, and Tier-2 recall budgets" width="100%" />
-</p>
+- **SessionStart**: Injects a compact Tier-0 catalog (project cap 60%, whiteboard & pinned global rules keep a 10% floor).
+- **PreInvocation**: Runs BM25 (plus optional local `multilingual-e5-small` q8 fusion `0.7 / 0.3`) with echo veto, injecting Tier-1 summaries and targeted Tier-2 excerpts.
+- **Stop**: Spawns a detached worker to archive the turn, append daily logs, redact secrets, and prune stale records; optional OpenAI-compatible local gateway runs summaries and 30-day distillation when enabled.
 
 <details>
-<summary><strong>Show all 9 MCP tools &amp; technical details</strong></summary>
+<summary><strong>Show all 9 MCP tools</strong></summary>
 
 | Tool | Purpose |
 | --- | --- |
-| `memory_search` | Hybrid search across global memory, current and cross-workspace notes, logs, plans, handoffs, skills, and archived transcripts. |
-| `memory_read` | Read a memory file by path or shortcut (`global`, `workspace`, `plan`, `handoff`). Strictly confined to the memory root. |
-| `memory_note` | Save a `decision`, `rule`, `pitfall`, `preference`, `fact`, or `episode` note with deduplication and optional `pinned: true`. |
-| `memory_plan` | Read or update workspace `handoff/PLAN.md` (previous revisions auto-archive to `plan-archive/`). |
+| `memory_search` | Hybrid search across global, current, and cross-workspace notes, logs, plans, handoffs, skills, and archives. |
+| `memory_read` | Read a file by path or shortcut (`global`, `workspace`, `plan`, `handoff`), confined to the memory root. |
+| `memory_note` | Save a `decision`, `rule`, `pitfall`, `preference`, `fact`, or `episode` note with dedup and optional pinning. |
+| `memory_plan` | Read or update `handoff/PLAN.md` (old revisions auto-archive). |
 | `memory_handoff` | Write a strict 4-section cross-window handoff ledger. |
 | `memory_reflect` | Append a structured daily reflection (`achievements`, `lessons`, `nextSteps`). |
-| `memory_skill` | Record or auto-promote reusable fix checklists (`evidenceCount >= 2`). |
-| `memory_forget` | Archive/remove an outdated record by its `mem_<32hex>` anchor ID. |
-| `memory_status` | Inspect storage paths, layer counts, workspace key mapping, and local semantic engine readiness. |
-
-Additional details:
-- **Echo veto** (`lib/semantic-decide.mjs`) filters out declarative restatements while keeping explicit questions and error reports active.
-- **Write hygiene & Windows-safe IO**: blocks raw JSON dumps, base64 blobs, and GBK/UTF-8 mojibake; atomic writes retry transient `EPERM`/`EBUSY` locks on Windows.
-- **Optional local LLM gateway**: off by default (`llmConsolidateEnabled: false`). Works with any OpenAI-compatible `/v1` server (Ollama, vLLM, llama.cpp) for turn summaries, 30-day log distillation, duplicate compaction, and whiteboard refreshes. Falls back to deterministic rules when offline.
+| `memory_skill` | Record or auto-promote reusable checklists (`evidenceCount >= 2`). |
+| `memory_forget` | Archive/remove an outdated record by `mem_<32hex>` ID. |
+| `memory_status` | Inspect storage paths, counts, workspace key, and semantic readiness. |
 
 </details>
 
@@ -156,11 +153,11 @@ Additional details:
 ```text
 ~/.agy-auto-memory/
 ├── config.json                  # Runtime toggles & budgets
-├── MEMORY.md                    # Global cross-project rules & preferences
+├── MEMORY.md                    # Global cross-project rules
 ├── hub/procedures.json          # Global crystallized skills
 ├── recall-stats.json            # Recall & injection counters
-├── semantic-cache/              # Optional incremental e5-small q8 vector cache
-├── sessions/                    # Hook state & pending async Stop jobs
+├── semantic-cache/              # Optional e5-small q8 vector cache
+├── sessions/                    # Hook state & pending Stop jobs
 └── workspaces/
     └── --<normalized-path>--/
         ├── MEMORY.md            # Project-scoped durable notes
@@ -168,25 +165,25 @@ Additional details:
         ├── reflections/         # Structured daily reflections
         ├── handoff/             # PLAN.md, plan-archive/, LATEST.md
         ├── hub/procedures.json  # Project crystallized skills
-        └── archive/             # Searchable .jsonl turn archive & compacted notes
+        └── archive/             # Searchable .jsonl archives
 ```
 
 | Key | Default | Description |
 | --- | --- | --- |
-| `semanticEnabled` | `true` | Enable local `e5-small` q8 fusion when package and ONNX weights exist; falls back to BM25 otherwise. |
-| `crossWorkspaceRecall` | `true` | Allow searching memories from other workspaces. |
-| `echoSuppressionEnabled` | `true` | Suppress redundant declarative echoes. |
-| `handoffWatermarkEnabled` | `false` | Optional reminder to hand off when context usage crosses `handoffWatermark`. |
+| `semanticEnabled` | `true` | Enable local `e5-small` q8 fusion when package and ONNX weights exist; falls back to BM25. |
+| `crossWorkspaceRecall` | `true` | Allow searching across workspaces. |
+| `echoSuppressionEnabled` | `true` | Filter out declarative restatements. |
+| `handoffWatermarkEnabled` | `false` | Optional reminder to hand off when context crosses threshold. |
 | `tier0MaxTokens` | `800` | Startup catalog token budget. |
-| `maxInjectChars` | `4200` | Maximum injected characters per hook call. |
-| `llmConsolidateEnabled` | `false` | Enable optional local OpenAI-compatible gateway summarization. |
-| `llmBaseUrl` | `http://127.0.0.1:8080/v1` | OpenAI-compatible endpoint base URL. |
-| `llmModel` | `local-model` | Model ID sent to the configured gateway. |
-| `forgetAfterDays` | `14` | Archive unpinned, non-rule workspace notes idle longer than this threshold. |
+| `maxInjectChars` | `4200` | Max injected characters per hook call. |
+| `llmConsolidateEnabled` | `false` | Optional local OpenAI-compatible gateway summarization. |
+| `llmBaseUrl` | `http://127.0.0.1:8080/v1` | OpenAI-compatible base URL. |
+| `llmModel` | `local-model` | Model ID sent to the local gateway. |
+| `forgetAfterDays` | `14` | Archive idle unpinned non-rule workspace notes after this many days. |
 | `archiveRetentionDays` | `90` | Retention window for raw `.jsonl` archives. |
 
 Optional local embeddings (`multilingual-e5-small` q8):
-1. Install optional peer package: `node scripts/install.mjs --with-semantic`
+1. `node scripts/install.mjs --with-semantic`
 2. Place `multilingual-e5-small/onnx/model_quantized.onnx` and tokenizer files under `~/.agy-auto-memory/models/js-semantic/multilingual-e5-small/` (or set `AGY_SEMANTIC_MODEL_DIR`).
 3. Remote downloads are disabled in code (`env.allowRemoteModels = false`).
 
@@ -198,13 +195,13 @@ Optional local embeddings (`multilingual-e5-small` q8):
 ```bash
 git clone --depth 1 https://github.com/BigFier/agy-auto-memory.git
 cd agy-auto-memory
-npm test                                 # Smoke test suite
-npm run check:leaks                      # Personal path & secret scanner
+npm test                                 # Smoke tests
+npm run check:leaks                      # Personal path & secret scan
 node scripts/install.mjs --dry-run       # Preview install
 node scripts/install.mjs --uninstall     # Remove plugin only (keeps data)
 ```
 
-See [`docs/INSTALL_FOR_AGENTS.md`](docs/INSTALL_FOR_AGENTS.md), [`SECURITY.md`](SECURITY.md), and [`CONTRIBUTING.md`](CONTRIBUTING.md).
+More docs: [`docs/INSTALL_FOR_AGENTS.md`](docs/INSTALL_FOR_AGENTS.md) · [`SECURITY.md`](SECURITY.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md)
 
 </details>
 
