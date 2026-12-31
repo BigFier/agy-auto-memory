@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'none'; child-src 'none'">
+  <title>AGY Auto Memory 工作台</title>
+  <script src="/preload.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <span class="brand-badge" aria-hidden="true">M</span>
+          <div class="brand-text">
+            <h1 class="brand-title">AGY Auto Memory</h1>
+            <p id="memory-root-label" class="brand-sub">加载存储路径中…</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-theme" type="button" class="icon-pill" title="切换主题（跟随宿主 / 浅色 / 深色）">
+            <span id="theme-label">跟随</span>
+          </button>
+          <button id="btn-refresh" type="button" class="icon-pill" title="刷新全部数据">刷新</button>
+        </div>
+      </div>
+
+      <div class="ws-bar">
+        <label class="ws-select-wrap" aria-label="选择工作区">
+          <span class="ws-tag">工作区</span>
+          <select id="ws-select"></select>
+        </label>
+        <span id="ws-sync-pill" class="sync-pill" title="当前界面数据同步状态">已连接</span>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="记忆工作台导航">
+        <button type="button" class="nav-tab active" data-tab="overview" data-hue="blue">工作台</button>
+        <button type="button" class="nav-tab" data-tab="memories" data-hue="indigo">记忆库</button>
+        <button type="button" class="nav-tab" data-tab="plan" data-hue="teal">白板</button>
+        <button type="button" class="nav-tab" data-tab="handoffs" data-hue="amber">交接</button>
+        <button type="button" class="nav-tab" data-tab="logs" data-hue="green">日志</button>
+        <button type="button" class="nav-tab" data-tab="skills" data-hue="purple">技能</button>
+        <button type="button" class="nav-tab" data-tab="settings" data-hue="slate">
+          归档·设置<span id="dirty-dot" class="dirty-dot hidden" title="设置尚未保存"></span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="content">
+      <!-- 1. 工作台总览 -->
+      <section id="tab-overview" class="tab-panel active">
+        <div id="overview-stats" class="stat-grid"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>快速操作</h2>
+            <span id="overview-engine-badges" class="muted-xs">本地 Markdown + MCP + C2 语义</span>
+          </div>
+          <div class="quick-actions">
+            <button type="button" id="qa-new-memory" class="btn primary">+ 新建记忆</button>
+            <button type="button" id="qa-open-plan" class="btn">编辑 PLAN 白板</button>
+            <button type="button" id="qa-new-handoff" class="btn">写四段式交接</button>
+            <button type="button" id="qa-search-archive" class="btn">搜历史归档</button>
+          </div>
+        </div>
+
+        <div class="split-2">
+          <div class="card">
+            <div class="card-head">
+              <h2>最新交接账本</h2>
+              <button type="button" class="link-btn" data-jump="handoffs">查看全部</button>
+            </div>
+            <div id="overview-handoff" class="card-body muted">暂无交接账本。</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>最近日志 & 复盘</h2>
+              <button type="button" class="link-btn" data-jump="logs">进入日志页</button>
+            </div>
+            <div id="overview-logs" class="card-body muted">暂无每日日志。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 记忆库 -->
+      <section id="tab-memories" class="tab-panel">
+        <div class="toolbar-stack">
+          <div class="row-gap">
+            <input id="mem-search" type="search" class="input grow" placeholder="搜索标题、正文、分类（支持中文双字与英文 BM25）…">
+            <button id="btn-maintain-mem" type="button" class="btn" title="归档超期未召回记忆并合并重复条目">整理与清理</button>
+            <button id="btn-new-mem" type="button" class="btn primary">+ 新建</button>
+          </div>
+          <div class="row-gap wrap">
+            <div class="seg" id="mem-scope-seg">
+              <button type="button" class="seg-btn active" data-scope="all">全部</button>
+              <button type="button" class="seg-btn" data-scope="workspace">当前工作区</button>
+              <button type="button" class="seg-btn" data-scope="global">全局</button>
+            </div>
+            <select id="mem-cat-filter" class="input sm">
+              <option value="">全部分类</option>
+              <option value="preference">preference · 偏好规范</option>
+              <option value="decision">decision · 架构决策</option>
+              <option value="pitfall">pitfall · 避坑教训</option>
+              <option value="fact">fact · 事实约定</option>
+              <option value="episode">episode · 事件片段</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="master-detail">
+          <div id="mem-list" class="list-pane"></div>
+          <div id="mem-detail" class="detail-pane card">
+            <div class="empty-hint">从左侧选择一条记忆查看或编辑，或点击右上角“+ 新建”。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PLAN.md 任务白板 -->
+      <section id="tab-plan" class="tab-panel">
+        <div class="card">
+          <div class="card-head wrap-head">
+            <div>
+              <h2>PLAN.md 进度白板</h2>
+              <p id="plan-path-sub" class="muted-xs"></p>
+            </div>
+            <div class="row-gap">
+              <select id="plan-history-select" class="input sm">
+                <option value="">当前实时白板</option>
+              </select>
+              <button id="btn-refresh-plan" type="button" class="btn" title="基于近期每日日志自动汇总并更新白板">按日志刷新白板</button>
+              <button id="btn-save-plan" type="button" class="btn primary">保存白板</button>
+            </div>
+          </div>
+          <textarea id="plan-editor" class="code-editor" rows="16" placeholder="# 当前阶段目标&#10;- [ ] 待办事项 1&#10;- [x] 已完成事项"></textarea>
+          <div class="card-foot">
+            <span class="muted-xs">每次保存会自动将旧版归档到 handoff/plan-archive/，可随时从下拉框回溯。</span>
+            <span id="plan-dirty-badge" class="badge warn hidden">有未保存更改</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 四段式跨窗口交接 -->
+      <section id="tab-handoffs" class="tab-panel">
+        <div class="card">
+          <div class="card-head wrap-head">
+            <div>
+              <h2>最新交接账本 (LATEST.md)</h2>
+              <p class="muted-xs">一键让原对话总结当前上下文写入四段式交接账本，写完后自动携带新账本开新窗口</p>
+            </div>
+            <div class="row-gap wrap">
+              <button id="btn-handoff-auto" type="button" class="btn primary">旧对话写交接并开新窗口</button>
+              <button id="btn-handoff-trigger-only" type="button" class="btn">仅通知旧对话写交接</button>
+              <button id="btn-handoff-cancel" type="button" class="btn hidden">取消等待</button>
+              <button id="btn-copy-handoff" type="button" class="btn">复制账本</button>
+              <button id="btn-launch-handoff" type="button" class="btn">直接带当前账本开新窗</button>
+            </div>
+          </div>
+          <div class="row-gap wrap" style="margin-bottom:10px">
+            <label class="field grow" style="margin:0;min-width:220px">
+              <span class="muted-xs">负责写交接的旧对话</span>
+              <select id="handoff-conv-select" class="input sm">
+                <option value="">正在识别当前工作区对话…</option>
+              </select>
+            </label>
+            <label class="field" style="margin:0;min-width:140px">
+              <span class="muted-xs">新窗口模型档位</span>
+              <select id="handoff-model-select" class="input sm">
+                <option value="flash">flash（默认）</option>
+                <option value="pro">pro（强模型）</option>
+                <option value="flash_lite">flash_lite（极速）</option>
+              </select>
+            </label>
+          </div>
+          <div id="handoff-flow-status" class="muted-xs hidden" style="margin-bottom:10px;padding:8px 10px;border-radius:8px;background:rgba(59,130,246,0.08)"></div>
+          <pre id="handoff-latest-pre" class="pre-box">当前工作区尚无交接账本。</pre>
+        </div>
+
+        <div class="split-2">
+          <div class="card">
+            <div class="card-head">
+              <h2>手动新建 / 覆盖四段式交接</h2>
+              <span class="muted-xs">应急手动兜底，日常可点上方一键触发</span>
+            </div>
+            <form id="handoff-form" class="form-stack">
+              <label class="field">
+                <span>## 任务状态 <em class="muted-xs">(不少于 10 字)</em></span>
+                <textarea name="status" rows="2" required placeholder="例如：已完成 Sidecar 后端 API，正在进行前端联调…"></textarea>
+              </label>
+              <label class="field">
+                <span>## 目标 <em class="muted-xs">(不少于 10 字)</em></span>
+                <textarea name="goal" rows="2" required placeholder="例如：交付 AGY Auto Memory 原生侧栏 UI 并通过烟测…"></textarea>
+              </label>
+              <label class="field">
+                <span>## 已试方案与失败原因 <em class="muted-xs">(不少于 10 字)</em></span>
+                <textarea name="failedAttempts" rows="2" required placeholder="例如：排除外置 CDN 字体以防离线加载慢，改为本地 CSS 令牌…"></textarea>
+              </label>
+              <label class="field">
+                <span>## 进度与下一步 <em class="muted-xs">(不少于 10 字)</em></span>
+                <textarea name="nextSteps" rows="2" required placeholder="例如：1. 跑 smoke-test；2. 在侧栏打开并逐页核验…"></textarea>
+              </label>
+              <button type="submit" class="btn primary">生成并写入交接账本</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>历史交接档案</h2>
+            </div>
+            <div id="handoff-history-list" class="simple-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 每日日志与复盘 -->
+      <section id="tab-logs" class="tab-panel">
+        <div class="split-2">
+          <div class="card">
+            <div class="card-head">
+              <h2>每日工作日志</h2>
+              <span class="muted-xs">Stop Hook 自动沉淀</span>
+            </div>
+            <div id="daily-logs-list" class="accordion-list"></div>
+          </div>
+
+          <div class="stack-col">
+            <div class="card">
+              <div class="card-head">
+                <h2>新增每日复盘</h2>
+              </div>
+              <form id="reflect-form" class="form-stack">
+                <label class="field">
+                  <span>成果</span>
+                  <textarea name="achievements" rows="2" placeholder="今天完成了哪些核心交付…"></textarea>
+                </label>
+                <label class="field">
+                  <span>教训与避坑</span>
+                  <textarea name="lessons" rows="2" placeholder="踩了什么坑，下次注意什么…"></textarea>
+                </label>
+                <label class="field">
+                  <span>下一步</span>
+                  <textarea name="nextSteps" rows="2" placeholder="明天或下个会话继续推进…"></textarea>
+                </label>
+                <button type="submit" class="btn primary">写入今日复盘</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>历史复盘记录</h2>
+              </div>
+              <div id="reflections-list" class="accordion-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 技能中心 -->
+      <section id="tab-skills" class="tab-panel">
+        <div class="toolbar-stack">
+          <div class="row-gap wrap">
+            <div class="seg" id="skill-scope-seg">
+              <button type="button" class="seg-btn active" data-scope="all">全部技能</button>
+              <button type="button" class="seg-btn" data-scope="workspace">工作区</button>
+              <button type="button" class="seg-btn" data-scope="global">全局</button>
+            </div>
+            <span class="spacer"></span>
+            <button id="btn-new-skill" type="button" class="btn primary">+ 新增技能</button>
+          </div>
+        </div>
+
+        <div id="skill-create-box" class="card hidden">
+          <div class="card-head">
+            <h2>新增可复用技能 / 检查清单</h2>
+            <button id="btn-cancel-skill" type="button" class="link-btn">收起</button>
+          </div>
+          <form id="skill-form" class="form-stack">
+            <div class="row-gap wrap">
+              <label class="field grow">
+                <span>技能名称</span>
+                <input name="name" required placeholder="例如：SSCI 图表双语导出检查">
+              </label>
+              <label class="field">
+                <span>作用域</span>
+                <select name="scope">
+                  <option value="workspace">当前工作区</option>
+                  <option value="global">全局通用</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span>触发条件</span>
+              <input name="trigger" placeholder="例如：服务启动报端口冲突时">
+            </label>
+            <label class="field">
+              <span>检查清单步骤</span>
+              <textarea name="checklist" rows="3" required placeholder="1. 同时导出 CN/EN 400 DPI PNG 与矢量 PDF&#10;2. 检查图例与误差棒无遮挡"></textarea>
+            </label>
+            <button type="submit" class="btn primary">记录技能 (证据 +1)</button>
+          </form>
+        </div>
+
+        <div id="skills-list" class="card-list"></div>
+      </section>
+
+      <!-- 7. 全量归档检索 + 插件设置 -->
+      <section id="tab-settings" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h2>全量历史归档检索</h2>
+            <span class="muted-xs">穿透压缩边界检索 archive/*.jsonl 与全部层</span>
+          </div>
+          <form id="archive-search-form" class="row-gap">
+            <input id="archive-query" type="search" class="input grow" placeholder="输入关键词搜索历史对话归档（留空显示最近归档）…">
+            <button type="submit" class="btn primary">检索归档</button>
+          </form>
+          <div id="archive-results" class="archive-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head wrap-head">
+            <div>
+              <h2>插件配置 (config.json)</h2>
+              <p class="muted-xs">修改后点击右上角“保存变更”立即生效（主记忆读写始终零云端强制依赖）</p>
+            </div>
+            <div class="row-gap">
+              <span id="cfg-dirty-badge" class="badge warn hidden">有未保存修改</span>
+              <button id="btn-cfg-discard" type="button" class="btn" disabled>取消修改</button>
+              <button id="btn-cfg-reset" type="button" class="btn danger-ghost">恢复默认</button>
+              <button id="btn-cfg-save" type="button" class="btn primary" disabled>保存变更</button>
+            </div>
+          </div>
+          <form id="config-form" class="settings-grid"></form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card">
+      <h3 id="confirm-title">确认操作</h3>
+      <p id="confirm-msg" class="muted"></p>
+      <div class="modal-actions">
+        <button id="confirm-cancel" type="button" class="btn">取消</button>
+        <button id="confirm-ok" type="button" class="btn danger">确认执行</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

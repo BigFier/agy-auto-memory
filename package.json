@@ -1,0 +1,26 @@
+{
+  "name": "agy-auto-memory",
+  "version": "1.1.0",
+  "type": "module",
+  "description": "Local-first persistent memory plugin for Antigravity with hybrid BM25 + optional local e5-small q8 semantic recall, progressive Tier-0/1/2 injection, echo suppression, MCP tools, and a sidecar workbench.",
+  "license": "BSD-3-Clause",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BigFier/agy-auto-memory.git"
+  },
+  "homepage": "https://github.com/BigFier/agy-auto-memory#readme",
+  "bugs": {
+    "url": "https://github.com/BigFier/agy-auto-memory/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node tests/smoke-test.mjs",
+    "check:leaks": "node scripts/check-leaks.mjs",
+    "install:plugin": "node scripts/install.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.7.6"
+  }
+}

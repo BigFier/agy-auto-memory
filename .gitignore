@@ -1,0 +1,30 @@
+# Dependencies & local build artifacts
+node_modules/
+sidecars/*/node_modules/
+
+# Local memory data & vector caches (never commit user data)
+models/
+semantic-cache/
+.agy-auto-memory/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+.tmp/
+tmp/
+*.tmp
+
+# Environment & credentials
+.env
+.env.*
+*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,16 @@
+AGY Auto Memory
+Copyright (c) 2026 BigFier
+
+This project builds on architectural ideas and policy artifacts from:
+  dsh-auto-memory (https://github.com/Aik358/dsh-auto-memory)
+  Copyright (c) 2026 Aik358
+  Licensed under the BSD 3-Clause License.
+
+Specifically adapted components include:
+- lib/semantic-decide.mjs (JS activation decision kernel)
+- lib/policies/activation_policy_v2.json
+- lib/policies/recall_intent_lr_v1.json
+- Workspace key encoding, 4-section handoff ledger gate, and mojibake patterns
+
+Optional runtime dependency:
+- @huggingface/transformers (Apache-2.0) for optional local multilingual-e5-small q8 embeddings.
